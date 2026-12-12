@@ -32,6 +32,29 @@ Bedrock players use the same IP but the **Bedrock port**. The Bedrock address ap
 
 Your server page also shows a **Bedrock (NetherNet)** port while crossplay is on. Players don't type it anywhere: your server sends it to their game, and it connects on its own.
 
+## No Add Server on Xbox, PlayStation or Switch {#consoles}
+
+Xbox, PlayStation and Switch have no in-game list where a player can add a server by its address. Console players join through BedrockConnect, a free open-source project: a DNS setting on the console sends the game's featured servers to a BedrockConnect server, which shows a server list where the player enters your IP and Bedrock port, then moves them to your server.
+
+The DNS addresses the project lists:
+
+- **Xbox** and **Switch**: primary `104.238.130.180`, secondary `8.8.8.8`.
+- **PlayStation**: primary `45.55.68.52`, secondary `8.8.8.8`.
+
+1. Turn on crossplay first, so the Bedrock address shows on your server page.
+2. Open the console's internet settings and enter the two DNS addresses by hand.
+3. Open Minecraft, go to the **Servers** tab, and join one of these featured servers: Mineville, Lifeboat, Enchanted, Galaxite or The Hive.
+4. The BedrockConnect server list opens. Add your server's IP and the Bedrock port from your server page there, and join.
+
+On PS5, open **Settings** → **Network** → **Settings** → **Set Up Internet Connection**, then **Advanced Settings** on your connection. On PS4, open **Settings** → **Network** → **Set Up Internet Connection**, pick your connection type, then **Custom**. On both, set **DNS settings** to **Manual**.
+
+> [!note]
+> Serverk doesn't run BedrockConnect. The steps and addresses above come from the [project's page](https://github.com/Pugmatt/BedrockConnect), so check there if they change. The project says it has no app on the App Store or Google Play, and any app with its name isn't theirs.
+
+## Don't change the Bedrock port {#port}
+
+We assign your server's ports and open only those. Every start, we write the Bedrock port into `bedrock.port` in Geyser's config (`plugins/Geyser-Spigot/config.yml` on Paper and Purpur, `config/Geyser-Fabric/config.yml` or `config/Geyser-NeoForge/config.yml` on Fabric and NeoForge), so a change you make there is undone at the next start. The port players type is always the one your server page shows.
+
 ## Bedrock player names
 
 A Bedrock player's name on your server starts with a **dot**, and spaces become `_`. So a player called `Gamer Tag` joins as `.Gamer_Tag`.
