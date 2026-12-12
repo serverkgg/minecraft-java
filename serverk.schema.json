@@ -1629,6 +1629,14 @@
 									"note"
 								]
 							}
+						},
+						"access": {
+							"description": "Whether the customer reaches the bot's files: full, the default when omitted, or none for a package whose files the customer must never reach.",
+							"type": "string",
+							"enum": [
+								"full",
+								"none"
+							]
 						}
 					}
 				},
@@ -1642,6 +1650,41 @@
 							"type": "boolean"
 						}
 					}
+				},
+				"maker": {
+					"description": "Declares that the package's source is a definition the platform stores and validates, not the customer's code. Omit it for a package that runs its author's code.",
+					"type": "object",
+					"properties": {
+						"catalogue": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 256,
+							"pattern": "^[a-zA-Z0-9][a-zA-Z0-9/_-]*\\.[a-z0-9]+$",
+							"description": "The catalogue the package's engine reads, as a file path inside the package. The platform stores it with the bundle and checks every definition version against it."
+						},
+						"grants": {
+							"default": [],
+							"description": "The grant keys a plan of this package may carry. The platform refuses a plan grant outside this list.",
+							"maxItems": 32,
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 32,
+								"pattern": "^[a-z][A-Za-z0-9]*$"
+							}
+						},
+						"control": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 999,
+							"description": "The version of the control channel the driver speaks to the engine. Releasing refuses a package whose engine speaks another."
+						}
+					},
+					"required": [
+						"catalogue",
+						"control"
+					]
 				},
 				"secrets": {
 					"description": "Not declared by a bot package. Per-bot values live in the environment vault.",
